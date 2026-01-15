@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Güney Mobilya | 2026 Koleksiyonu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* --- GENEL AYARLAR --- */
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --accent: #27ae60;
+            --bg: #1a1a1a;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            color: #333;
+        }
+
+        /* --- SWIPER --- */
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- MOBİL GÖRÜNÜM --- */
+        .p-image-area {
+            height: 40%;
+            width: 100%;
+            background: #eee;
+            position: relative;
+        }
+
+        .p-image-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .p-info-area {
+            height: 60%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .p-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin: 0 0 5px 0;
+        }
+
+        .p-desc {
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        /* ÖLÇÜ LİSTESİ */
+        .size-list {
+            margin-top: auto;
+            border-top: 2px solid #f0f0f0;
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 5px 10px;
+        }
+
+        .size-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .size-row:last-child {
+            border-bottom: none;
+        }
+
+        .ask-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .ask-btn:hover {
+            background: #219150;
+            transform: translateY(-1px);
+        }
+
+        /* --- BAŞLIK IZGARASI --- */
+        .grid-slide {
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .grid-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Mobilde daha çok sığdırmak için gap'i kıstım */
+        .headboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            padding-bottom: 60px;
+        }
+
+        .headboard-item {
+            text-align: center;
+            background: #f9f9f9;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #eee;
+        }
+
+        .headboard-item img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+
+        .headboard-name {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #444;
+            margin-bottom: 5px;
+            min-height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid içindeki butonları biraz küçülttüm */
+        .grid-btn {
+            padding: 5px 10px;
+            font-size: 0.7rem;
+        }
+
+        /* --- KAPAK --- */
+        .cover-logo {
+            max-width: 400px;
+            /* Logo girişte büyük olsun */
+            width: 80%;
+            height: auto;
+            margin-bottom: 30px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cover-slide {
+            background: var(--primary);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            flex-direction: column !important;
+            /* Kapak ve İletişim sayfasını her zaman alt alta zorla */
+        }
+
+        .cover-title {
+            font-size: 3.5rem;
+            line-height: 1;
+            margin: 0;
+        }
+
+        /* --- MASAÜSTÜ --- */
+        @media (min-width: 768px) {
+            .swiper {
+                max-width: 1200px;
+                margin: 0 auto;
+                box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+            }
+
+            .swiper-slide {
+                flex-direction: row;
+            }
+
+            .p-image-area {
+                width: 55%;
+                height: 100%;
+                order: 1;
+            }
+
+            .p-info-area {
+                width: 45%;
+                height: 100%;
+                order: 2;
+                padding: 40px;
+                justify-content: center;
+                overflow-y: hidden;
+            }
+
+            .p-title {
+                font-size: 2.2rem;
+                margin-bottom: 15px;
+            }
+
+            .p-desc {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+
+            .size-list {
+                padding: 15px 25px;
+            }
+
+            /* Masaüstünde 5 sütun */
+            .headboard-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 15px;
+            }
+
+            .headboard-item img {
+                height: 120px;
+            }
+
+            .headboard-name {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide cover-slide">
+                <div>
+                    <img src="img/logo.png" alt="Güney Mobilya" class="cover-logo">
+                    <p style="margin-top: 40px; opacity: 0.7;">2026 KOLEKSİYONU</p>
+                    <div style="margin-top: 20px; font-size: 0.9rem;">Kaydırın &rarr;</div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/havuzlu_bubble.jpg" alt="Bubble"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Havuzlu Bubble</div>
+                        <div class="p-desc">Yumuşak dokulu kumaş ve bubble form tasarımı. Havuzlu baza yapısı yatak
+                            kaymasını önler.</div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Bubble', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Bubble', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Bubble', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Bubble', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Bubble', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Bubble', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/havuzlu_chester.jpg" alt="Chester"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Havuzlu Chester</div>
+                        <div class="p-desc">Klasik chester çizgileri modern havuzlu baza sistemiyle birleşti.</div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Chester', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Chester', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Chester', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Chester', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Chester', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Havuzlu Chester', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/kapitone_luks.jpg" alt="Kapitone"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Kapitone Lüks</div>
+                        <div class="p-desc">Özenli kapitone detaylarıyla premium görünüm. Masif ahşap iskelet.</div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Kapitone Lüks', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Kapitone Lüks', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Kapitone Lüks', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Kapitone Lüks', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Kapitone Lüks', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Kapitone Lüks', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/duz_baza.jpg" alt="Düz Baza"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Düz Baza Modeli</div>
+                        <div class="p-desc">Sade ve zamansız tasarım. Fonksiyonel, sandıklı ve kullanışlı çözüm.</div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Düz Baza Seti', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Düz Baza Seti', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Düz Baza Seti', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Düz Baza Seti', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Düz Baza Seti', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Düz Baza Seti', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/kare_kapitone.jpg" alt="Kare Kapitone"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Kare Kapitone</div>
+                        <div class="p-desc">Kare formda kapitone dikiş detayları. Modern ve simetrik tasarım.</div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Kare Kapitone', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Kare Kapitone', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Kare Kapitone', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Kare Kapitone', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Kare Kapitone', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Kare Kapitone', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/yatak_afrika.jpg" alt="Afrika"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Afrika Lüks</div>
+                        <div class="p-desc">Nefes alabilen örme kumaş, dengeli uyku.</div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Afrika Lüks Yatak', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Afrika Lüks Yatak', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Afrika Lüks Yatak', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Afrika Lüks Yatak', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Afrika Lüks Yatak', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Afrika Lüks Yatak', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/yatak_asya.jpg" alt="Asya"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Asya Lüks</div>
+                        <div class="p-desc">Düz yapısı vücudu dengeli şekilde destekler.</div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Asya Lüks Yatak', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Asya Lüks Yatak', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Asya Lüks Yatak', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Asya Lüks Yatak', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Asya Lüks Yatak', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Asya Lüks Yatak', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/yatak_avrupa.jpg" alt="Avrupa"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Avrupa Jumbo</div>
+                        <div class="p-desc">Kalın pedli üst yüzeyiyle ekstra yumuşaklık.</div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Avrupa Jumbo Yatak', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Avrupa Jumbo Yatak', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Avrupa Jumbo Yatak', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Avrupa Jumbo Yatak', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Avrupa Jumbo Yatak', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Avrupa Jumbo Yatak', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/yatak_antartika.jpg" alt="Antartika"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Antartika Pedli</div>
+                        <div class="p-desc">Pedli yapısı sayesinde yumuşak ve destekleyici.</div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Antartika Pedli Yatak', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Antartika Pedli Yatak', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Antartika Pedli Yatak', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Antartika Pedli Yatak', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Antartika Pedli Yatak', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Antartika Pedli Yatak', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/yatak_tavsan1.jpg" alt="Tavşan Pedsiz"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Tavşan Tüyü Pedsiz</div>
+                        <div class="p-desc">Özel dokulu yüzeyiyle yumuşak bir temas hissi verir. Dengeli ve sağlam.
+                        </div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedsiz Yatak', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedsiz Yatak', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedsiz Yatak', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedsiz Yatak', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedsiz Yatak', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedsiz Yatak', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="p-image-area"><img src="img/yatak_tavsan2.jpg" alt="Tavşan Pedli"></div>
+                <div class="p-info-area">
+                    <div>
+                        <div class="p-title">Tavşan Tüyü Pedli</div>
+                        <div class="p-desc">Yumuşak dokulu pedli yapısıyla üst düzey konfor sağlar.</div>
+                    </div>
+                    <div class="size-list">
+                        <div class="size-row"><span>90 x 190</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedli Yatak', '90x190')">Fiyat Al</button></div>
+                        <div class="size-row"><span>100 x 200</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedli Yatak', '100x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>120 x 200</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedli Yatak', '120x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>150 x 200</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedli Yatak', '150x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>160 x 200</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedli Yatak', '160x200')">Fiyat Al</button></div>
+                        <div class="size-row"><span>Özel Ölçü</span> <button class="ask-btn"
+                                onclick="wp('Tavşan Tüyü Pedli Yatak', 'Özel Ölçü')">Fiyat Al</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide grid-slide">
+                <div class="grid-title">BAŞLIK MODELLERİ</div>
+                <div class="headboard-grid">
+                    <div class="headboard-item"><img src="img/SAFIR_GNY_01.jpeg" alt="Safir">
+                        <div class="headboard-name">SAFİR GNY 01</div><button class="ask-btn grid-btn"
+                            onclick="wp('Safir Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/KULAKLI_SAFIR_GNY_02.jpeg" alt="Kulaklı Safir">
+                        <div class="headboard-name">KULAKLI SAFİR</div><button class="ask-btn grid-btn"
+                            onclick="wp('Kulaklı Safir Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/SOLEN_GNY_03.jpeg" alt="Şölen">
+                        <div class="headboard-name">ŞÖLEN GNY 03</div><button class="ask-btn grid-btn"
+                            onclick="wp('Şölen Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/KING_GNY_04.jpeg" alt="King">
+                        <div class="headboard-name">KİNG GNY 04</div><button class="ask-btn grid-btn"
+                            onclick="wp('King Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/INCI_GNY_05.jpeg" alt="İnci">
+                        <div class="headboard-name">İNCİ GNY 05</div><button class="ask-btn grid-btn"
+                            onclick="wp('İnci Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/MODERN_KULAK_GNY_06.jpeg" alt="Modern Kulak">
+                        <div class="headboard-name">MODERN KULAK</div><button class="ask-btn grid-btn"
+                            onclick="wp('Modern Kulak Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/TREND_GNY_07.jpeg" alt="Trend">
+                        <div class="headboard-name">TREND GNY 07</div><button class="ask-btn grid-btn"
+                            onclick="wp('Trend Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/AVANGART_GNY_08.jpeg" alt="Avangart">
+                        <div class="headboard-name">AVANGART GNY 08</div><button class="ask-btn grid-btn"
+                            onclick="wp('Avangart Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/PIRLANTA_GNY_09.jpeg" alt="Pırlanta">
+                        <div class="headboard-name">PIRLANTA GNY 09</div><button class="ask-btn grid-btn"
+                            onclick="wp('Pırlanta Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/BOHEM_GNY_10.jpeg" alt="Bohem">
+                        <div class="headboard-name">BOHEM GNY 10</div><button class="ask-btn grid-btn"
+                            onclick="wp('Bohem Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/KUKA_GNY_11.jpeg" alt="Kuka">
+                        <div class="headboard-name">KUKA GNY 11</div><button class="ask-btn grid-btn"
+                            onclick="wp('Kuka Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/KUVARS_GNY_12.jpeg" alt="Kuvars">
+                        <div class="headboard-name">KUVARS GNY 12</div><button class="ask-btn grid-btn"
+                            onclick="wp('Kuvars Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/KUP_GNY_13.jpeg" alt="Küp">
+                        <div class="headboard-name">KÜP GNY 13</div><button class="ask-btn grid-btn"
+                            onclick="wp('Küp Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide grid-slide">
+                <div class="grid-title">BAŞLIKLAR (DEVAMI)</div>
+                <div class="headboard-grid">
+                    <div class="headboard-item"><img src="img/TUGLA_GNY_14.jpeg" alt="Tuğla">
+                        <div class="headboard-name">TUĞLA GNY 14</div><button class="ask-btn grid-btn"
+                            onclick="wp('Tuğla Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/MERIDYEN_GNY_15.jpeg" alt="Meridyen">
+                        <div class="headboard-name">MERİDYEN GNY 15</div><button class="ask-btn grid-btn"
+                            onclick="wp('Meridyen Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/PAPATYA_GNY_16.jpeg" alt="Papatya">
+                        <div class="headboard-name">PAPATYA GNY 16</div><button class="ask-btn grid-btn"
+                            onclick="wp('Papatya Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/VERA_GNY_17.jpeg" alt="Vera">
+                        <div class="headboard-name">VERA GNY 17</div><button class="ask-btn grid-btn"
+                            onclick="wp('Vera Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/OLTU_GNY_18.jpeg" alt="Oltu">
+                        <div class="headboard-name">OLTU GNY 18</div><button class="ask-btn grid-btn"
+                            onclick="wp('Oltu Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/PIRIT_GNY_19.jpeg" alt="Pirit">
+                        <div class="headboard-name">PİRİT GNY 19</div><button class="ask-btn grid-btn"
+                            onclick="wp('Pirit Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/KULAKLI_PIRIT_GNY_20.jpeg" alt="Kulaklı Pirit">
+                        <div class="headboard-name">KULAKLI PİRİT</div><button class="ask-btn grid-btn"
+                            onclick="wp('Kulaklı Pirit Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/SLICE_GNY_21.jpeg" alt="Slice">
+                        <div class="headboard-name">SLICE GNY 21</div><button class="ask-btn grid-btn"
+                            onclick="wp('Slice Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/MIRROR_GNY_22.jpeg" alt="Mirror">
+                        <div class="headboard-name">MIRROR GNY 22</div><button class="ask-btn grid-btn"
+                            onclick="wp('Mirror Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/GALEN_GNY_23.jpeg" alt="Galen">
+                        <div class="headboard-name">GALEN GNY 23</div><button class="ask-btn grid-btn"
+                            onclick="wp('Galen Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/NATUREL_GNY_24.jpeg" alt="Naturel">
+                        <div class="headboard-name">NATUREL GNY 24</div><button class="ask-btn grid-btn"
+                            onclick="wp('Naturel Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                    <div class="headboard-item"><img src="img/ISIL_GNY_25.jpeg" alt="Işıl">
+                        <div class="headboard-name">IŞIL GNY 25</div><button class="ask-btn grid-btn"
+                            onclick="wp('Işıl Başlık', 'Fiyat')">Fiyat Al</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide cover-slide" style="background: #222;">
+                <img src="img/logo.png" alt="Güney Mobilya" class="cover-logo">
+                <p style="opacity:0.8; font-size:0.9rem;">Önder mh. Koçak Sk. 25/A<br>Siteler / ANKARA</p>
+                <a href="https://wa.me/905314582416" class="ask-btn"
+                    style="background:white; color:#333; font-size:1.1rem; padding:15px 30px; margin-top:30px; display:inline-block; text-decoration:none;">
+                    WhatsApp'tan Ulaşın
+                </a>
+                <button onclick="swiper.slideTo(0)" class="ask-btn"
+                    style="background:#555; color:white; margin-top:20px; display:inline-block; width: auto; min-width: 150px;">
+                    ⬆ Başa Dön
+                </button>
+                <p style="margin-top:auto; font-size:0.7rem; opacity:0.5;">&copy; 2026 Güney Mobilya</p>
+            </div>
+
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper(".mySwiper", { direction: "horizontal", grabCursor: true, pagination: { el: ".swiper-pagination", dynamicBullets: true }, navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }, mousewheel: true, keyboard: true });
+
+        function wp(urunAdi, olcu) {
+            var tel = "905314582416";
+            var mesaj = "";
+            if (urunAdi.includes("Başlık")) {
+                mesaj = urunAdi + " modelinin " + olcu + " bilgisini öğrenebilir miyim?";
+            } else {
+                mesaj = urunAdi + " baza başlık yatak seti " + olcu + " ölçülerinde fiyatını öğrenebilir miyim?";
+            }
+            window.open("https://wa.me/" + tel + "?text=" + encodeURIComponent(mesaj), "_blank");
+        }
+    </script>
+
+</body>
+
+</html>
